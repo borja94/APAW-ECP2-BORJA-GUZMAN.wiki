@@ -41,7 +41,11 @@ Ejemplo: Get /subjects/1/students
 | -- | OK(200) <br> {{"id":1,"course":2,"title":"matematicas"},[{"id":1,"name":"student1","dni":"00000000x"},{"id":2,"name":"student2","dni":"00000001x"}]}| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
 
 
-## Listado de los alumnos
-Ejemplo: Get /students
+## Leer alumno GET /students/{id}
+Ejemplo: Get /students/1
+
+|Parámetros|Respuesta|Respuesta si: <br> id no existe <br> id no entero  |
+|--:|---|---|
+| -- | OK(200) <br> {{"id":1,"course":2,"title":"matematicas"},[{"id":1,"name":"student1","dni":"00000000x"},{"id":2,"name":"student2","dni":"00000001x"}]}| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
 
 
