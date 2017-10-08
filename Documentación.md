@@ -37,7 +37,7 @@ Ejemplo: Get /subjects/1/students
 
 |Parámetros|Respuesta|Respuesta si: <br> id no existe <br> id no entero  |
 |--:|---|---|
-| -- | OK(200) <br> {{},[{},2,3]}| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
+| -- | OK(200) <br> {{"id":1,"course":2,"title":"matematicas"},[{"id":1,"name":"student1","dni":"00000000x"},{"id":2,"name":"student2","dni":"00000001x"}]}| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
 
 
 
