@@ -62,6 +62,7 @@ Ejemplo: Get /students/1
 ## Eliminar a un alumno DELETE /student/{id}
 Ejemplo: DELETE /student/{1}
 > Devuelve en el cuerpo lo borrado
+
 |Parámetros|Respuesta|Respuesta si: <br> id no existe <br> id no entero  |
 |--:|---|
 | -- | OK(200) <br> {"id":1,"name":"student1","dni":"00000000x","birthdate":"01/01/1994"}|
