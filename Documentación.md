@@ -41,11 +41,27 @@ Ejemplo: Get /subjects/1/students
 | -- | OK(200) <br> {{"id":1,"course":2,"title":"matematicas"},[{"id":1,"name":"student1","dni":"00000000x"},{"id":2,"name":"student2","dni":"00000001x"}]}| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
 
 
+## Crear un nuevo estudiante POST /students
+
+> No admite llamadas sin algún campo relleno y la fecha debe ir en el formato "dd/MM/yyyy"
+
+Ejemplo: POST /student{"student1":"00000000x":"01/01/1994":1}
+
+|Entrada|Respuesta|Respuesta sin algún campo o asignatura repetida en un mismo curso|
+|--:|---|---|
+| name: <br> String <br> Nombre del estudiante <br> dni: <br> String <br> Dni del estudiante <br> birthdate: <br> String <br> Fecha de nacimiento del estudiante <br> subjectId: <br>int <br> Id de la asignatura a cursar | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FliedsEmptyException"} <br> {"error":"SubjectExistException"}   |
+
+
 ## Leer alumno GET /students/{id}
 Ejemplo: Get /students/1
 
 |Parámetros|Respuesta|Respuesta si: <br> id no existe <br> id no entero  |
 |--:|---|---|
-| -- | OK(200) <br> {{"id":1,"course":2,"title":"matematicas"},[{"id":1,"name":"student1","dni":"00000000x"},{"id":2,"name":"student2","dni":"00000001x"}]}| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
+| -- | OK(200) <br> {"id":1,"name":"student1","dni":"00000000x","birthdate":"01/01/1994"}| BAD_REQUEST(400) <br> {"error":"StudentIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
 
-
+## Eliminar a un alumno DELETE /student/{id}
+Ejemplo: DELETE /student/{1}
+> Devuelve en el cuerpo lo borrado
+|Parámetros|Respuesta|Respuesta si: <br> id no existe <br> id no entero  |
+|--:|---|
+| -- | OK(200) <br> {"id":1,"name":"student1","dni":"00000000x","birthdate":"01/01/1994"}|
