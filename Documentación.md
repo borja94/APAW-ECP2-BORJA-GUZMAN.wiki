@@ -20,7 +20,7 @@ Ejemplo: POST /subjects{Matemáticas:1}
 
 |Entrada|Respuesta|Respuesta sin algún campo o <br> asignatura repetida en un mismo curso|
 |--:|---|---|
-| subject: String  Nombre de la asignatura  <br> curse: int  Número del curso | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FliedsEmptyException"} <br> {"error":"SubjectExistException"}   |
+| subject: String  Nombre de la asignatura  <br> curse: int  Número del curso | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"RequestInvalidException"} <br> {"error":"SubjectExistException"}   |
 
 
 ## Leer una asignatura GET /subject/{id}
@@ -49,7 +49,7 @@ Ejemplo: POST /student{"student1":"00000000x":"01/01/1994":1}
 
 |Entrada|Respuesta|Respuesta sin algún campo o <br>asignatura repetida en un mismo curso|
 |--:|---|---|
-| name: String  Nombre del estudiante <br> dni:  String  Dni del estudiante <br> birthdate:  String  Fecha de nacimiento del estudiante <br> subjectId: int  Id de la asignatura a cursar | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FliedsEmptyException"} <br> {"error":"StudentExistException"}   |
+| name: String  Nombre del estudiante <br> dni:  String  Dni del estudiante <br> birthdate:  String  Fecha de nacimiento del estudiante <br> subjectId: int  Id de la asignatura a cursar | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"RequestInvalidException"} <br> {"error":"StudentExistException"}   |
 
 
 ## Leer alumno GET /students/{id}
