@@ -6,7 +6,7 @@
 
 ## Entities
 
-A continuación presentamos el diagrama de clases del paquete de entidades dado en la primera practica.
+A continuación presentamos el diagrama de clases del paquete de entidades dado en la primera práctica.
 
 ![](https://github.com/borja94/APAW-ECP2-BORJA-GUZMAN/blob/master/docs/ECP-student-subject.png)
 
@@ -26,9 +26,10 @@ Ejemplo: POST /subjects{Matemáticas:1}
 ## Leer una asignatura GET /subject/{id}
 
 Ejemplo: Get /subjects/1
+
 |Parámetros|Respuesta|Respuesta si: <br> id no existe <br> id no entero  |
 |--:|---|---|
-| -- | OK(200)| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
+| -- | OK(200) <br> {"id":1,"course":2,"title":"matemáticas"}| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
 
 
 ## Listado de los alumnos de una asignatura Get /subjects/{id}/students
@@ -39,5 +40,8 @@ Ejemplo: Get /subjects/1/students
 |--:|---|---|
 | -- | OK(200) <br> {{"id":1,"course":2,"title":"matematicas"},[{"id":1,"name":"student1","dni":"00000000x"},{"id":2,"name":"student2","dni":"00000001x"}]}| BAD_REQUEST(400) <br> {"error":"SubjectIdNotFoundException"} <br> {"error":"RequestInvalidException"}   |
 
+
+## Listado de los alumnos
+Ejemplo: Get /students
 
 
