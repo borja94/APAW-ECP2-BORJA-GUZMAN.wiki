@@ -18,9 +18,9 @@ A continuación presentamos el diagrama de clases del paquete de entidades dado 
 
 Ejemplo: POST /subjects{Matemáticas:1}
 
-|Entrada|Respuesta|Respuesta sin algún campo o asignatura repetida en un mismo curso|
+|Entrada|Respuesta|Respuesta sin algún campo o <br> asignatura repetida en un mismo curso|
 |--:|---|---|
-| subject: <br> String <br> Nombre de la asignatura  <br> curse: <br>int <br> Número del curso | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FliedsEmptyException"} <br> {"error":"SubjectExistException"}   |
+| subject: String  Nombre de la asignatura  <br> curse: int  Número del curso | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FliedsEmptyException"} <br> {"error":"SubjectExistException"}   |
 
 
 ## Leer una asignatura GET /subject/{id}
@@ -47,9 +47,9 @@ Ejemplo: Get /subjects/1/students
 
 Ejemplo: POST /student{"student1":"00000000x":"01/01/1994":1}
 
-|Entrada|Respuesta|Respuesta sin algún campo o asignatura repetida en un mismo curso|
+|Entrada|Respuesta|Respuesta sin algún campo o <br>asignatura repetida en un mismo curso|
 |--:|---|---|
-| name: <br> String <br> Nombre del estudiante <br> dni: <br> String <br> Dni del estudiante <br> birthdate: <br> String <br> Fecha de nacimiento del estudiante <br> subjectId: <br>int <br> Id de la asignatura a cursar | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FliedsEmptyException"} <br> {"error":"SubjectExistException"}   |
+| name: String  Nombre del estudiante <br> dni:  String  Dni del estudiante <br> birthdate:  String  Fecha de nacimiento del estudiante <br> subjectId: int  Id de la asignatura a cursar | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FliedsEmptyException"} <br> {"error":"StudentExistException"}   |
 
 
 ## Leer alumno GET /students/{id}
@@ -63,6 +63,6 @@ Ejemplo: Get /students/1
 Ejemplo: DELETE /student/{1}
 > Devuelve en el cuerpo lo borrado
 
-|Parámetros|Respuesta|Respuesta si: <br> id no existe <br> id no entero  |
+|Parámetros|Respuesta|
 |--:|---|
 | -- | OK(200) <br> {"id":1,"name":"student1","dni":"00000000x","birthdate":"01/01/1994"}|
