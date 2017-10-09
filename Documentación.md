@@ -20,7 +20,7 @@ Ejemplo: POST /subjects{Matemáticas:1}
 
 |Entrada|Respuesta|Respuesta sin algún campo o <br> asignatura repetida en un mismo curso|
 |--:|---|---|
-| subject: String  Nombre de la asignatura  <br> curse: int  Número del curso | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"RequestInvalidException"} <br> {"error":"SubjectExistException"}   |
+| subject: String  Nombre de la asignatura  <br> curse: int  Número del curso | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FieldsInvalidException"} <br> {"error":"SubjectExistException"}   |
 
 
 ## Leer una asignatura GET /subject/{id}
