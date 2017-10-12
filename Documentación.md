@@ -49,7 +49,7 @@ Ejemplo: POST /student{"student1":"00000000x":"01/01/1994":1}
 
 |Entrada|Respuesta|Respuesta sin algún campo o <br>Estudiante repetido|
 |--:|---|---|
-| name: String  Nombre del estudiante <br> dni:  String  Dni del estudiante <br> birthdate:  String  Fecha de nacimiento del estudiante <br> subjectId: int  Id de la asignatura a cursar | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"RequestInvalidException"} <br> {"error":"StudentExistException"}   |
+| name: String  Nombre del estudiante <br> dni:  String  Dni del estudiante <br> birthdate:  String  Fecha de nacimiento del estudiante <br> subjectId: int  Id de la asignatura a cursar | CREATED (201)   | BAD_REQUEST(400) <br> {"error":"FieldsInvalidException"}  <br> {"error":"StudentExistException"}   |
 
 
 ## Leer alumno GET /students/{id}
